@@ -1,0 +1,504 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB MAYA - LARUTAN PENYANGGA</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#041d50,#0878ce);
+ color:#123;
+ overflow:hidden
+}
+#app{
+ width:100vw;height:100vh;
+ display:flex;align-items:center;
+ justify-content:center
+}
+#lab{
+ width:min(100vw,177.78vh);
+ height:min(100vh,56.25vw);
+ background:linear-gradient(135deg,#d9f5ff,#83d4fa);
+ position:relative;overflow:hidden;
+ display:flex;flex-direction:column;
+ border:3px solid #55dfff
+}
+header{
+ height:11%;background:linear-gradient(90deg,#05245e,#087fe5);
+ color:white;display:flex;align-items:center;
+ justify-content:space-between;padding:0 2%;
+ text-align:center
+}
+header h1{font-size:clamp(15px,2.5vw,34px)}
+header small{color:#ffe44d}
+main{
+ flex:1;overflow:auto;padding:2%;
+ background:
+ radial-gradient(circle at 15% 30%,#ffffffaa,transparent 30%),
+ linear-gradient(120deg,#d9f5ffdd,#ffffffaa);
+}
+nav{
+ height:11%;display:flex;gap:5px;
+ background:#05265f;padding:7px;
+ align-items:center
+}
+button{
+ cursor:pointer;border:0;border-radius:10px;
+ padding:10px;color:white;font-weight:bold;
+ background:linear-gradient(#21baff,#0754b7);
+ box-shadow:0 3px 5px #001c50;
+}
+nav button{flex:1;font-size:clamp(8px,1vw,15px)}
+button:hover{filter:brightness(1.2)}
+button.active{background:linear-gradient(#ffe66a,#ff9800);color:#17315b}
+.panel{display:none}
+.panel.active{display:block}
+.card{
+ background:#ffffffed;border:2px solid #7bdcff;
+ border-radius:16px;padding:15px;margin:10px 0;
+ box-shadow:0 5px 12px #07518a22
+}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px
+}
+h2{color:#0753a4;font-size:clamp(17px,2vw,27px)}
+h3{color:#0875c7}
+p,li{font-size:clamp(11px,1.1vw,16px);line-height:1.5}
+.formula{
+ text-align:center;background:#dff6ff;
+ border-radius:12px;padding:15px;
+ font-size:clamp(16px,2vw,25px);
+ font-weight:bold;color:#0753a4
+}
+.labscene{
+ background:linear-gradient(#b9eaff,#eafaff);
+ border-radius:15px;padding:15px;
+ text-align:center
+}
+.beaker{
+ width:100px;height:130px;
+ border:5px solid #a4dff5;
+ border-top:0;border-radius:5px 5px 20px 20px;
+ margin:10px auto;position:relative;
+ overflow:hidden;background:#ffffff55
+}
+.liquid{
+ position:absolute;bottom:0;width:100%;height:55%;
+ background:linear-gradient(90deg,#00a9e9,#8df4ff,#0089d0);
+ transition:.4s
+}
+.phvalue{
+ font-size:clamp(35px,5vw,65px);
+ font-weight:bold;color:#0753a4
+}
+.meter{
+ height:20px;border-radius:20px;
+ background:linear-gradient(90deg,red,orange,yellow,green,cyan,blue,purple);
+ position:relative;margin:15px 0
+}
+.needle{
+ position:absolute;top:-6px;width:5px;height:32px;
+ background:black;left:34%;transition:.4s
+}
+input,select,textarea{
+ padding:9px;border:1px solid #77bddd;
+ border-radius:8px;max-width:100%
+}
+input[type=range]{width:100%}
+.action{margin:5px;background:#0877ce}
+footer{
+ background:#05245c;color:white;
+ text-align:center;padding:8px;
+ font-size:clamp(8px,.8vw,13px)
+}
+#toast{
+ position:absolute;top:13%;left:50%;
+ transform:translateX(-50%);
+ background:#05245c;color:white;
+ padding:10px 20px;border-radius:30px;
+ display:none;z-index:10
+}
+@media(max-width:600px){
+ .grid{grid-template-columns:1fr}
+ nav{gap:3px}
+ nav button{padding:5px}
+}
+</style>
+</head>
+
+<body>
+<div id="app">
+<div id="lab">
+
+<header>
+ <div>⚗️ LAB MAYA KIMIA SMA<br><small>Belajar • Bereksperimen • Berpikir Ilmiah</small></div>
+ <h1>LARUTAN PENYANGGA</h1>
+ <div>🎓 KELAS XI<br>FASE F</div>
+</header>
+
+<div id="toast"></div>
+
+<main>
+
+<!-- BERANDA -->
+<section class="panel active" id="home">
+ <div class="labscene">
+  <h2>🔬 SELAMAT DATANG DI LAB MAYA!</h2>
+  <div style="font-size:65px">🧑‍🔬 🧪 ⚗️ 🔬</div>
+  <h2>LABORATORIUM VIRTUAL KIMIA</h2>
+  <p>Eksplorasi Larutan Penyangga (Buffer Solution)</p>
+  <div class="formula">Menjaga pH, Menjaga Kehidupan</div>
+ </div>
+
+ <div class="grid">
+  <div class="card">
+   <h3>💡 Apa itu Larutan Penyangga?</h3>
+   <p>Larutan penyangga merupakan larutan yang mampu mempertahankan pH relatif tetap ketika ditambahkan sedikit asam, basa, atau mengalami pengenceran.</p>
+  </div>
+  <div class="card">
+   <h3>🎯 Tujuan Pembelajaran</h3>
+   <ul>
+    <li>Memahami konsep larutan penyangga.</li>
+    <li>Mengidentifikasi komponen penyangga.</li>
+    <li>Menganalisis mekanisme kerja penyangga.</li>
+    <li>Menghitung pH larutan penyangga.</li>
+   </ul>
+  </div>
+ </div>
+ <button class="action" onclick="tab('theory')">MULAI BELAJAR ➜</button>
+</section>
+
+<!-- TEORI -->
+<section class="panel" id="theory">
+ <h2>📘 TEORI LARUTAN PENYANGGA</h2>
+
+ <div class="grid">
+  <div class="card">
+   <h3>1. Penyangga Asam</h3>
+   <p>Terdiri dari asam lemah dan basa konjugasinya.</p>
+   <div class="formula">CH₃COOH / CH₃COO⁻</div>
+   <p>Contoh: asam asetat dan natrium asetat.</p>
+  </div>
+
+  <div class="card">
+   <h3>2. Penyangga Basa</h3>
+   <p>Terdiri dari basa lemah dan asam konjugasinya.</p>
+   <div class="formula">NH₃ / NH₄⁺</div>
+   <p>Contoh: amonia dan amonium klorida.</p>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3>3. Prinsip Kerja Penyangga</h3>
+  <p>Jika ditambahkan asam:</p>
+  <div class="formula">CH₃COO⁻ + H⁺ → CH₃COOH</div>
+  <p>Jika ditambahkan basa:</p>
+  <div class="formula">CH₃COOH + OH⁻ → CH₃COO⁻ + H₂O</div>
+ </div>
+
+ <div class="card">
+  <h3>4. Rumus Henderson-Hasselbalch</h3>
+  <div class="formula">
+   pH = pKa + log ([A⁻]/[HA])
+  </div>
+  <p>pKa = -log Ka.</p>
+  <p>[A⁻] = konsentrasi basa konjugasi.</p>
+  <p>[HA] = konsentrasi asam lemah.</p>
+ </div>
+
+ <div class="card">
+  <h3>5. Penerapan dalam Kehidupan</h3>
+  <div style="font-size:40px">🩸 💊 🥛 🌱</div>
+  <p>Sistem darah, industri farmasi, makanan, dan proses biologis.</p>
+ </div>
+</section>
+
+<!-- PROSEDUR -->
+<section class="panel" id="procedure">
+ <h2>🧪 PROSEDUR PRAKTIKUM</h2>
+
+ <div class="card">
+  <h3>Judul Percobaan</h3>
+  <p>Pengaruh Penambahan Asam dan Basa terhadap pH Larutan Penyangga.</p>
+ </div>
+
+ <div class="card">
+  <h3>Alat dan Bahan Virtual</h3>
+  <p>🧪 Gelas kimia</p>
+  <p>⚗️ Larutan CH₃COOH</p>
+  <p>🧫 Larutan CH₃COONa</p>
+  <p>💧 Larutan asam dan basa</p>
+  <p>📊 Indikator pH</p>
+ </div>
+
+ <div class="card">
+  <h3>Langkah Kerja</h3>
+  <p>1. Siapkan model larutan asam lemah dan basa konjugasinya.</p>
+  <p>2. Masukkan larutan ke dalam gelas kimia virtual.</p>
+  <p>3. Catat pH awal.</p>
+  <p>4. Tambahkan sedikit asam atau basa.</p>
+  <p>5. Amati perubahan pH.</p>
+  <p>6. Bandingkan hasilnya dengan air biasa.</p>
+  <p>7. Tuliskan kesimpulan.</p>
+ </div>
+
+ <div class="card">
+  <h3>⚠️ Keselamatan Kerja</h3>
+  <p>Simulasi ini merupakan model pembelajaran. Praktikum nyata harus dilakukan dengan pengawasan guru, menggunakan APD, dan mengikuti prosedur keselamatan laboratorium.</p>
+ </div>
+</section>
+
+<!-- SIMULASI -->
+<section class="panel" id="simulation">
+ <h2>⚗️ SIMULASI INTERAKTIF</h2>
+
+ <div class="grid">
+  <div class="card">
+   <div class="labscene">
+    <h3>BEAKER LARUTAN PENYANGGA</h3>
+    <div class="beaker">
+     <div class="liquid" id="liquid"></div>
+    </div>
+    <div class="phvalue" id="ph">4.76</div>
+    <p>Nilai pH Larutan</p>
+    <div class="meter"><div class="needle" id="needle"></div></div>
+   </div>
+
+   <label>Jenis Penambahan</label>
+   <select id="type">
+    <option value="acid">Asam kuat (H⁺)</option>
+    <option value="base">Basa kuat (OH⁻)</option>
+    <option value="water">Air</option>
+   </select>
+
+   <label>Jumlah Penambahan: <span id="amountText">0.50</span> mmol</label>
+   <input type="range" id="amount" min="0" max="9" step="0.1" value="0.5"
+   oninput="amountText.innerText=(+this.value).toFixed(2)">
+
+   <button class="action" onclick="experiment()">▶ TAMBAHKAN LARUTAN</button>
+   <button class="action" onclick="resetSim()">↻ RESET SIMULASI</button>
+  </div>
+
+  <div class="card">
+   <h3>📊 HASIL PENGAMATAN</h3>
+   <p>Mol HA tersisa:</p>
+   <div class="phvalue" id="ha">5.00</div>
+   <p>Mol A⁻ tersisa:</p>
+   <div class="phvalue" id="a">5.00</div>
+   <p>Perubahan pH:</p>
+   <div class="phvalue" id="delta">0.00</div>
+   <div class="formula" id="status">PENYANGGA AKTIF</div>
+   <p id="explanation">Larutan mampu mempertahankan pH.</p>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3>🔍 ANALISIS</h3>
+  <p id="analysis">Rasio konsentrasi asam dan basa konjugasi sama sehingga pH = pKa.</p>
+ </div>
+</section>
+
+<!-- LKPD -->
+<section class="panel" id="worksheet">
+ <h2>📝 LKPD INTERAKTIF</h2>
+
+ <div class="card">
+  <h3>Judul</h3>
+  <p>Menyelidiki kemampuan larutan penyangga mempertahankan pH.</p>
+  <label>pH awal</label>
+  <input id="initial" type="number" step="0.01" value="4.76">
+  <label>pH akhir</label>
+  <input id="final" type="number" step="0.01" value="4.76">
+ </div>
+
+ <div class="card">
+  <h3>Pertanyaan Analisis</h3>
+
+  <label>1. Apa yang dimaksud larutan penyangga?</label>
+  <textarea id="q1" rows="2" style="width:100%"></textarea>
+
+  <label>2. Apa komponen penyusun penyangga asam?</label>
+  <textarea id="q2" rows="2" style="width:100%"></textarea>
+
+  <label>3. Bagaimana mekanisme kerja penyangga ketika ditambah asam?</label>
+  <textarea id="q3" rows="2" style="width:100%"></textarea>
+
+  <label>4. Mengapa pH air biasa berubah lebih besar?</label>
+  <textarea id="q4" rows="2" style="width:100%"></textarea>
+
+  <button class="action" onclick="checkLKPD()">PERIKSA KELENGKAPAN</button>
+  <button class="action" onclick="window.print()">CETAK LKPD</button>
+  <p id="feedback"></p>
+ </div>
+</section>
+
+<!-- PENGEMBANG -->
+<section class="panel" id="developer">
+ <h2>👨‍🔬 PROFIL PENGEMBANG</h2>
+ <div class="card" style="text-align:center">
+  <div style="font-size:90px">👨‍🏫</div>
+  <h2>ESRON ULIAKIM SINAGA, S.Pd</h2>
+  <h3>GURU KIMIA</h3>
+  <h3>SMA ABDI SEJATI PERDAGANGAN</h3>
+  <div class="formula">LAB MAYA INTERAKTIF KIMIA SMA</div>
+  <p>Materi: Larutan Penyangga</p>
+  <p>Kelas XI SMA - Fase F</p>
+  <p>Media pembelajaran digital interaktif untuk mendukung pembelajaran kimia yang bermakna, menyenangkan, dan berbasis eksperimen.</p>
+  <h3>🔬 Eksperimen Hari Ini, Ilmu untuk Masa Depan!</h3>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ ESRON ULIAKIM SINAGA, S.Pd | GURU KIMIA SMA ABDI SEJATI PERDAGANGAN
+</footer>
+
+<nav>
+ <button class="active" onclick="tab('home',this)">🏠 Beranda</button>
+ <button onclick="tab('theory',this)">📖 Teori</button>
+ <button onclick="tab('procedure',this)">🧪 Prosedur</button>
+ <button onclick="tab('simulation',this)">⚗️ Simulasi</button>
+ <button onclick="tab('worksheet',this)">📝 LKPD</button>
+ <button onclick="tab('developer',this)">👨‍🏫 Pengembang</button>
+ <button onclick="resetAll()">↻ Reset</button>
+ <button onclick="toggleSound()" id="sound">🔊 Suara ON</button>
+ <button onclick="fullScreen()">⛶</button>
+</nav>
+
+</div>
+</div>
+
+<script>
+let HA=5,A=5;
+const initialPH=4.76;
+let sound=true,audio;
+
+function tab(id,btn){
+ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ else document.querySelectorAll('nav button').forEach(b=>{
+  if(b.textContent.includes('Beranda')&&id==='home')b.classList.add('active');
+ });
+ beep(500);
+}
+
+function beep(freq=600){
+ if(!sound)return;
+ try{
+  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+  let o=audio.createOscillator();
+  let g=audio.createGain();
+  o.frequency.value=freq;
+  g.gain.value=.05;
+  o.connect(g);g.connect(audio.destination);
+  o.start();
+  o.stop(audio.currentTime+.12);
+ }catch(e){}
+}
+
+function toggleSound(){
+ sound=!sound;
+ document.getElementById('sound').innerText=sound?'🔊 Suara ON':'🔇 Suara OFF';
+ beep();
+}
+
+function calculatePH(){
+ if(A<=0)return 0;
+ if(HA<=0)return 14;
+ return 4.76+Math.log10(A/HA);
+}
+
+function experiment(){
+ let n=Number(document.getElementById('amount').value);
+ let type=document.getElementById('type').value;
+
+ if(type==='acid'){
+  let reacted=Math.min(A,n);
+  A-=reacted;
+  HA+=reacted;
+ }
+ if(type==='base'){
+  let reacted=Math.min(HA,n);
+  HA-=reacted;
+  A+=reacted;
+ }
+
+ let ph=calculatePH();
+
+ document.getElementById('ph').innerText=ph.toFixed(2);
+ document.getElementById('ha').innerText=HA.toFixed(2);
+ document.getElementById('a').innerText=A.toFixed(2);
+ document.getElementById('delta').innerText=(ph-initialPH).toFixed(2);
+
+ document.getElementById('needle').style.left=(ph/14*100)+'%';
+
+ let exhausted=HA<=0||A<=0;
+
+ document.getElementById('status').innerText=
+ exhausted?'KAPASITAS TERLAMPAUI':'PENYANGGA AKTIF';
+
+ document.getElementById('explanation').innerText=
+ type==='acid'?'Ion A⁻ mengikat ion H⁺ membentuk HA.':
+ type==='base'?'HA menetralkan OH⁻ dan membentuk A⁻.':
+ 'Pengenceran tidak mengubah rasio komponen secara ideal.';
+
+ document.getElementById('analysis').innerText=
+ exhausted?
+ 'Kapasitas penyangga telah terlampaui karena salah satu komponen habis.':
+ 'Penyangga bekerja dengan mengurangi perubahan konsentrasi ion H⁺ atau OH⁻.';
+
+ beep(exhausted?200:800);
+}
+
+function resetSim(){
+ HA=5;A=5;
+ document.getElementById('ph').innerText='4.76';
+ document.getElementById('ha').innerText='5.00';
+ document.getElementById('a').innerText='5.00';
+ document.getElementById('delta').innerText='0.00';
+ document.getElementById('needle').style.left=(4.76/14*100)+'%';
+ document.getElementById('status').innerText='PENYANGGA AKTIF';
+ document.getElementById('explanation').innerText='Larutan mampu mempertahankan pH.';
+ document.getElementById('analysis').innerText='Rasio konsentrasi sama sehingga pH sama dengan pKa.';
+ document.getElementById('liquid').style.height='55%';
+ document.getElementById('amount').value=.5;
+ document.getElementById('amountText').innerText='0.50';
+ beep(500);
+}
+
+function resetAll(){
+ resetSim();
+ ['q1','q2','q3','q4'].forEach(id=>document.getElementById(id).value='');
+ document.getElementById('feedback').innerText='';
+ tab('home');
+}
+
+function checkLKPD(){
+ let ids=['q1','q2','q3','q4'];
+ let filled=ids.filter(id=>document.getElementById(id).value.trim()!=='').length;
+ document.getElementById('feedback').innerText=
+ filled===4?
+ 'Selamat! Semua pertanyaan telah diisi. Silakan diskusikan jawaban bersama guru.':
+ 'Jawaban yang telah diisi: '+filled+'/4. Lengkapi seluruh pertanyaan.';
+ beep(filled===4?800:300);
+}
+
+function fullScreen(){
+ if(!document.fullscreenElement)
+  document.getElementById('lab').requestFullscreen?.();
+ else document.exitFullscreen?.();
+}
+
+resetSim();
+</script>
+
+</body>
+</html>
